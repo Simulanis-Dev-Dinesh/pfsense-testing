@@ -1,0 +1,39 @@
+---
+name: mcte-pfsense-test
+
+hosts:
+  - name: pfsense
+    base_box:
+      image: pfSense-Firewall
+      mgmt_user: admin
+    flavor: mcte.webdashboard
+
+routers:
+  - name: edge
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+wan:
+  name: wan
+  cidr: 100.64.31.0/24
+
+networks:
+  - name: lan
+    cidr: 10.50.31.0/24
+
+net_mappings:
+  - host: pfsense
+    network: lan
+    ip: 10.50.31.10
+
+router_mappings:
+  - router: edge
+    network: lan
+    ip: 10.50.31.1
+
+groups:
+  - name: mcte-freebsd
+    nodes:
+      - pfsense
